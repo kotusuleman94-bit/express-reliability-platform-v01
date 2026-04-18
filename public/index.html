@@ -1,11 +1,292 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Express Reliability Platform V1</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streaming Home Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #141414;
+      color: white;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0));
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #e50914;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #b3b3b3;
+    }
+
+    .hero {
+      height: 90vh;
+      background:
+        linear-gradient(to top, rgba(20,20,20,1), rgba(20,20,20,0.2)),
+        linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.2)),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80')
+        center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      color: #e5e5e5;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn-play {
+      background: white;
+      color: black;
+    }
+
+    .btn-info {
+      background: rgba(109, 109, 110, 0.7);
+      color: white;
+    }
+
+    main {
+      padding: 20px 40px 50px;
+      margin-top: -100px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .row {
+      margin-bottom: 35px;
+    }
+
+    .row h2 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .row-posters {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .row-posters::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .row-posters::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+
+    .poster {
+      min-width: 220px;
+      height: 125px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #222;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      z-index: 20;
+    }
+
+    .poster-title {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    footer {
+      color: #999;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero {
+        padding: 0 20px;
+        height: 75vh;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      main {
+        padding: 20px;
+        margin-top: -60px;
+      }
+
+      .poster {
+        min-width: 170px;
+        height: 100px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h2>Welcome to Express Reliability Platform — Version 1</h2>
-  <p>This is your first step in learning how to run a real web application locally.</p>
-  <p>Follow the README for step-by-step instructions.</p>
+
+  <header>
+    <div class="logo">STREAMFLIX</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">TV Shows</a>
+      <a href="#">Movies</a>
+      <a href="#">New & Popular</a>
+      <a href="#">My List</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>The Last Frontier</h1>
+      <p>
+        A gripping sci-fi adventure where humanity fights to survive beyond Earth.
+        Discover mystery, danger, and destiny in the stars.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-play">▶ Play</button>
+        <button class="btn btn-info">More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="row">
+      <h2>Trending Now</h2>
+      <div class="row-posters">
+        <div class="poster"><img src="https://picsum.photos/400/225?random=1" alt=""><div class="poster-title">Shadow Run</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=2" alt=""><div class="poster-title">Red Horizon</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=3" alt=""><div class="poster-title">Silent Code</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=4" alt=""><div class="poster-title">Night Watch</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=5" alt=""><div class="poster-title">Empire Line</div></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Popular on Streamflix</h2>
+      <div class="row-posters">
+        <div class="poster"><img src="https://picsum.photos/400/225?random=6" alt=""><div class="poster-title">Dark Orbit</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=7" alt=""><div class="poster-title">Broken City</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=8" alt=""><div class="poster-title">Code Zero</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=9" alt=""><div class="poster-title">The Vault</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=10" alt=""><div class="poster-title">Blue Mirage</div></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Action Picks</h2>
+      <div class="row-posters">
+        <div class="poster"><img src="https://picsum.photos/400/225?random=11" alt=""><div class="poster-title">Rapid Fire</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=12" alt=""><div class="poster-title">Iron Path</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=13" alt=""><div class="poster-title">The Chase</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=14" alt=""><div class="poster-title">Black Zone</div></div>
+        <div class="poster"><img src="https://picsum.photos/400/225?random=15" alt=""><div class="poster-title">Storm Unit</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Test homepage layout inspired by a modern streaming platform.
+  </footer>
+
 </body>
 </html>
